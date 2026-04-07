@@ -36,10 +36,11 @@
 
         .card-header {
             display: flex;
-            align-items: baseline;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 0.5rem;  /* reduzido para aproximar título dos cards */
+            margin-bottom: 0.5rem;
             border-left: 6px solid #f5b042;
             padding-left: 1rem;
         }
@@ -161,12 +162,12 @@
             font-size: 0.9rem;
         }
 
-        /* grade níveis - espaçamento reduzido entre header e cards */
+        /* grade níveis */
         .players-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 1.5rem;
-            margin-top: 0.4rem;    /* espaço menor após o título */
+            margin-top: 0.4rem;
             margin-bottom: 0.8rem;
         }
 
@@ -244,7 +245,7 @@
             color: #ffc9c9;
         }
 
-        /* centralizar botões */
+        /* botões centrais */
         .center-buttons {
             display: flex;
             justify-content: center;
@@ -254,26 +255,107 @@
             align-items: center;
         }
 
-        /* interruptor moderno */
-        .toggle-switch {
+        /* Resultados: cada sorteio em linha (vertical) com altura otimizada para print */
+        .draws-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .draw-card {
+            background: #110c1c;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #493c66;
+        }
+        .draw-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: #2a1f44;
+            border-radius: 3rem;
+            padding: 0.4rem 1rem;
+            margin-bottom: 1rem;
+            color: #ffd966;
+            display: inline-block;
+        }
+        .times-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        .team-box {
+            flex: 1;
+            min-width: 200px;
+            background: #161024;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            border-left: 6px solid;
+        }
+        .team-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .team-players {
+            list-style: none;
+        }
+        .team-players li {
+            padding: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d2346;
+            font-size: 0.9rem;
+        }
+        .player-level-badge {
+            background: #372b55;
+            border-radius: 30px;
+            padding: 3px 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            min-width: 32px;
+            text-align: center;
+        }
+        .results-header {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .title-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .action-buttons-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             background: #2a1f3a;
-            padding: 0.4rem 1.2rem;
+            padding: 0.3rem 1rem;
             border-radius: 3rem;
             box-shadow: inset 0 1px 2px rgba(0,0,0,0.2), 0 1px 1px rgba(255,255,255,0.05);
         }
-        .toggle-switch span {
+        .toggle-group span {
             font-weight: 600;
             color: #cfc5e8;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            white-space: nowrap;
         }
         .switch {
             position: relative;
             display: inline-block;
-            width: 52px;
-            height: 26px;
+            width: 48px;
+            height: 24px;
         }
         .switch input {
             opacity: 0;
@@ -294,8 +376,8 @@
         .slider:before {
             position: absolute;
             content: "";
-            height: 20px;
-            width: 20px;
+            height: 18px;
+            width: 18px;
             left: 3px;
             bottom: 3px;
             background-color: white;
@@ -306,74 +388,14 @@
             background-color: #f5a623;
         }
         input:checked + .slider:before {
-            transform: translateX(26px);
+            transform: translateX(24px);
         }
-
-        /* Resultados: cada sorteio em linha (vertical) */
-        .draws-vertical {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-top: 1rem;
-        }
-        .draw-card {
-            background: #110c1c;
-            border-radius: 1.8rem;
-            padding: 1.2rem 1.5rem;
-            border: 1px solid #493c66;
-        }
-        .draw-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: #2a1f44;
-            border-radius: 3rem;
-            padding: 0.4rem 1rem;
-            margin-bottom: 1.2rem;
-            color: #ffd966;
-            display: inline-block;
-        }
-        .times-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: space-between;
-        }
-        .team-box {
-            flex: 1;
-            min-width: 200px;
-            background: #161024;
-            border-radius: 1.2rem;
-            padding: 0.8rem;
-            border-left: 6px solid;
-        }
-        .team-box strong {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-        }
-        .team-players {
-            list-style: none;
-        }
-        .team-players li {
-            padding: 5px 0;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid #2d2346;
+        .btn-refresh {
+            background: #6c3bc9;
+            padding: 0.5rem 1.3rem;
             font-size: 0.9rem;
         }
-        .player-level-badge {
-            background: #372b55;
-            border-radius: 30px;
-            padding: 2px 12px;
-            font-size: 0.7rem;
-            font-weight: 800;
-        }
-        .footer-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
+
         .info-note {
             background: #241e36;
             border-radius: 1.2rem;
@@ -383,12 +405,9 @@
             text-align: center;
         }
 
-        /* Ajuste espaçamento superior do label "Lista (18 nomes)" */
-        .first-card-top {
-            margin-top: 0.5rem;
-        }
-
-        @media (max-width: 850px) {
+        /* ===== AJUSTES DE ALTURA E TAMANHO DE FONTE PARA PRINT / MOBILE / DESKTOP ===== */
+        /* Mobile: altura automática, fonte padrão */
+        @media (max-width: 768px) {
             body {
                 padding: 0.8rem;
             }
@@ -401,8 +420,60 @@
             .team-box {
                 margin-bottom: 0.8rem;
             }
-            .level-card h4 {
-                font-size: 1rem;
+            .draw-card {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            .team-players li {
+                font-size: 0.85rem;
+                padding: 4px 0;
+            }
+            .player-level-badge {
+                font-size: 0.7rem;
+                padding: 2px 10px;
+            }
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .action-buttons-group {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .toggle-group span {
+                font-size: 0.8rem;
+                white-space: normal;
+            }
+        }
+
+        /* Desktop: texto maior, altura mais compacta, sem espaços inúteis */
+        @media (min-width: 769px) {
+            .draw-card {
+                min-height: auto;
+                padding: 1rem 1.5rem;
+            }
+            .team-box {
+                padding: 1rem;
+            }
+            .team-box strong {
+                font-size: 1.3rem;
+                margin-bottom: 12px;
+            }
+            .team-players li {
+                font-size: 1.05rem;
+                padding: 8px 0;
+            }
+            .player-level-badge {
+                font-size: 0.9rem;
+                padding: 4px 14px;
+            }
+            .draw-title {
+                font-size: 1.7rem;
+                margin-bottom: 1.2rem;
+            }
+            .times-row {
+                gap: 1.2rem;
             }
         }
     </style>
@@ -417,7 +488,7 @@
             Separe nomes por <strong>vírgula</strong> ou <strong>quebra de linha</strong>. Depois atribua níveis: 1, 2 ou 3.</p>
         </div>
         <div class="form-central">
-            <div class="field-group" style="margin-top: 0.75rem;"> <!-- aumento do espaçamento superior -->
+            <div class="field-group" style="margin-top: 0.75rem;">
                 <label>📋 Lista (18 nomes)</label>
                 <textarea id="playersRawInput" rows="3" placeholder="Ex:&#10;Carlos, Ana, João, Marcos, Fernanda, Lucas,&#10;Rafael, Bruna, Gustavo, Patricia, Diego, Camila,&#10;Thiago, Larissa, Vinicius, Sofia, Eduardo, Renata"></textarea>
             </div>
@@ -430,7 +501,7 @@
 
     <!-- Painel de atribuição de níveis -->
     <div id="levelsPanel" class="card" style="display: none;">
-        <div class="card-header" style="margin-bottom: 0.3rem;"> <!-- reduzido espaço entre título e cards -->
+        <div class="card-header" style="margin-bottom: 0.3rem;">
             <h2>🎚️ Nível de cada jogador</h2>
             <span style="margin-left: auto; font-size:0.8rem; background:#2e2448; padding:4px 12px; border-radius:30px;">⚖️ 6/6/6 obrigatório</span>
         </div>
@@ -442,26 +513,30 @@
         </div>
         <div id="playersLevelsContainer"></div>
         <div class="center-buttons">
-            <!-- Interruptor visual -->
-            <div class="toggle-switch">
-                <span>👁️ Exibir níveis nos times</span>
-                <label class="switch">
-                    <input type="checkbox" id="toggleLevelCheckbox">
-                    <span class="slider"></span>
-                </label>
-            </div>
             <button id="balanceAndSortBtn" class="btn-primary" disabled>✨ SORTEAR 3 TIMES ✨</button>
         </div>
     </div>
 
-    <!-- Resultado com 3 sorteios (cada sorteio em linha) -->
+    <!-- Resultado com 3 sorteios -->
     <div id="resultPanel" class="card" style="display: none;">
-        <div class="card-header">
-            <h2>🏆 3 SORTEIOS</h2>
-            <button id="refreshSortBtn" style="margin-left: auto; background:#6c3bc9; padding:0.4rem 1rem;">🔄 Sortear novamente</button>
+        <!-- Cabeçalho: título à esquerda, botões à direita (coladinhos) -->
+        <div class="results-header">
+            <div class="title-with-icon">
+                <h2 style="margin:0;">🏆 3 SORTEIOS</h2>
+            </div>
+            <div class="action-buttons-group">
+                <div class="toggle-group">
+                    <span>👁️ Exibir nível dos atletas</span>
+                    <label class="switch">
+                        <input type="checkbox" id="toggleLevelCheckbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="refreshSortBtn" class="btn-refresh">🔄 Sortear novamente</button>
+            </div>
         </div>
         <div id="drawsContainer" class="draws-vertical"></div>
-        <div class="footer-actions">
+        <div style="margin-top: 1.5rem; text-align: center;">
             <button id="printScreenHint" style="background:#7a3dd9;">📸 Print e compartilhe no grupo</button>
         </div>
     </div>
@@ -510,7 +585,7 @@
         return { valid, message, counts: { c1: count1, c2: count2, c3: count3 } };
     }
 
-    // Renderização dos níveis com cards (Médio, Bom, Craque nos títulos, mas selects mostram Nível 1,2,3)
+    // Renderização dos níveis com cards
     function renderLevelsUI() {
         const container = document.getElementById('playersLevelsContainer');
         if (!container) return;
@@ -561,7 +636,6 @@
         buildLevelList(2, l2);
         buildLevelList(3, l3);
         
-        // Atualizar estilo dos contadores
         const info1 = document.getElementById('limitInfo1');
         const info2 = document.getElementById('limitInfo2');
         const info3 = document.getElementById('limitInfo3');
@@ -583,7 +657,6 @@
         updateCounterStyle(info2, l2.length, 6);
         updateCounterStyle(info3, l3.length, 6);
         
-        // Listeners para selects
         document.querySelectorAll('.level-select').forEach(select => {
             select.addEventListener('change', (e) => {
                 const playerName = select.getAttribute('data-name');
@@ -592,7 +665,7 @@
                 if (playerObj) {
                     playerObj.level = newLevel;
                     updateValidationAndButtons();
-                    renderLevelsUI(); // re-render para manter sincronia
+                    renderLevelsUI();
                 }
             });
         });
@@ -625,7 +698,6 @@
         }
     }
     
-    // Gera 3 sorteios balanceados diferentes
     function generateThreeBalancedDraws() {
         let draws = [];
         for (let i = 0; i < 3; i++) {
@@ -634,7 +706,6 @@
         return draws;
     }
     
-    // Cria um sorteio (3 times) balanceado por níveis
     function createBalancedTeamDraw(playersList) {
         let level1 = playersList.filter(p => p.level === 1).map(p => ({ ...p }));
         let level2 = playersList.filter(p => p.level === 2).map(p => ({ ...p }));
@@ -660,14 +731,14 @@
         return teams;
     }
     
-    // Renderizar os 3 sorteios em formato vertical (cada sorteio ocupa uma linha)
+    // Renderizar os 3 sorteios
     function renderDraws(draws) {
         const container = document.getElementById('drawsContainer');
         if (!container) return;
         container.innerHTML = '';
         
         for (let d = 0; d < draws.length; d++) {
-            const drawTeams = draws[d]; // array de 3 times
+            const drawTeams = draws[d];
             const drawDiv = document.createElement('div');
             drawDiv.className = 'draw-card';
             
@@ -696,8 +767,7 @@
                 team.forEach(player => {
                     const li = document.createElement('li');
                     if (showLevelInDraw) {
-                        let levelName = `Nível ${player.level}`;
-                        li.innerHTML = `<span>${escapeHtml(player.name)}</span><span class="player-level-badge">${levelName}</span>`;
+                        li.innerHTML = `<span>${escapeHtml(player.name)}</span><span class="player-level-badge">${player.level}</span>`;
                     } else {
                         li.innerText = player.name;
                     }
@@ -739,14 +809,13 @@
             alert(`Você inseriu ${nameList.length} jogadores. O sistema exige exatamente 18. Ajuste a lista.`);
             return;
         }
-        players = nameList.map(name => ({ name: name.trim(), level: 2 })); // padrão Nível 2
+        players = nameList.map(name => ({ name: name.trim(), level: 2 }));
         document.getElementById('levelsPanel').style.display = 'block';
         document.getElementById('resultPanel').style.display = 'none';
         renderLevelsUI();
         updateValidationAndButtons();
     });
     
-    // Botão sortear
     document.getElementById('balanceAndSortBtn').addEventListener('click', () => {
         const validation = validateLevelCounts(players);
         if (!validation.valid || players.length !== 18) {
@@ -765,7 +834,6 @@
         }
     });
     
-    // Interruptor visual
     const toggleCheckbox = document.getElementById('toggleLevelCheckbox');
     toggleCheckbox.addEventListener('change', (e) => {
         showLevelInDraw = e.target.checked;
@@ -775,7 +843,7 @@
     });
     
     document.getElementById('printScreenHint').addEventListener('click', () => {
-        alert("📸 Agora é só printar a tela e compartilhar no grupo! Times balanceados.");
+        alert("📸 Agora é só printar a tela (use rolagem suave) e compartilhar no grupo! Times balanceados.");
     });
     
     // Inicialização
