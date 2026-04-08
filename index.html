@@ -24,6 +24,11 @@
             margin: 0 auto;
         }
 
+        /* Foto Romario */
+        .Foto-Romario{
+            width: 25%;
+        }
+
         /* Cards */
         .card {
             background: #1a1428;
@@ -411,6 +416,11 @@
             body {
                 padding: 0.8rem;
             }
+
+            .Foto-Romario{
+                width: 50%;
+            }
+            
             .card {
                 padding: 1.2rem;
             }
@@ -444,7 +454,7 @@
             .toggle-group span {
                 font-size: 0.8rem;
                 white-space: normal;
-            }
+            }            
         }
 
         /* Desktop: texto maior, altura mais compacta, sem espaços inúteis */
@@ -483,6 +493,7 @@
     <!-- PRIMEIRA PARTE: LISTA DE JOGADORES centralizada -->
     <div class="card">
         <div style="text-align: center;">
+            <img class="Foto-Romario" src="BABA Sami - Romario.png" alt="Imagem de Romário segurando a taça 94 com fundo vermelho.">
             <h1>⚽ BABA Sami</h1>
             <p class="info-text" style="margin-top: 8px;">➕ Adicione os <strong>18 jogadores</strong> (mensalistas + diaristas confirmados).<br>
             Separe nomes por <strong>vírgula</strong> ou <strong>quebra de linha</strong>. Depois atribua níveis: 1, 2 ou 3.</p>
@@ -490,7 +501,7 @@
         <div class="form-central">
             <div class="field-group" style="margin-top: 0.75rem;">
                 <label>📋 Lista (18 nomes)</label>
-                <textarea id="playersRawInput" rows="3" placeholder="Ex:&#10;Carlos, Ana, João, Marcos, Fernanda, Lucas,&#10;Rafael, Bruna, Gustavo, Patricia, Diego, Camila,&#10;Thiago, Larissa, Vinicius, Sofia, Eduardo, Renata"></textarea>
+                <textarea style="text-align: center;" id="playersRawInput" rows="3" placeholder="Ex:&#10;Carlos, Ana, João, Marcos, Fernanda, Lucas,&#10;Rafael, Bruna, Gustavo, Patricia, Diego, Camila,&#10;Thiago, Larissa, Vinicius, Sofia, Eduardo, Renata"></textarea>
             </div>
             <button id="loadPlayersBtn" style="margin-top: 0.2rem;">📥 Carregar e definir níveis</button>
             <div class="info-note">
@@ -502,7 +513,7 @@
     <!-- Painel de atribuição de níveis -->
     <div id="levelsPanel" class="card" style="display: none;">
         <div class="card-header" style="margin-bottom: 0.3rem;">
-            <h2>🎚️ Nível de cada jogador</h2>
+            <h2>🎚️ Nível de Jogador</h2>
             <span style="margin-left: auto; font-size:0.8rem; background:#2e2448; padding:4px 12px; border-radius:30px;">⚖️ 6/6/6 obrigatório</span>
         </div>
         <!-- Alert centralizado -->
